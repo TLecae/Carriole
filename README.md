@@ -27,7 +27,7 @@ map.</p>
 
 - **Formats**, read and written: PostgreSQL/PostGIS, GeoPackage, Shapefile, MapInfo (TAB, MIF), DXF (AutoCAD), GeoJSON,
   (Geo)Parquet (local or over https), FlatGeobuf, CSV with WKT or X/Y columns, Excel; Oracle and SQLite / SpatiaLite
-  databases. [Formats](docs/formats.md)
+  databases; LiDAR point clouds (LAS, LAZ, COPC) are read. [Formats](docs/formats.md)
 - **About a hundred modifiers**: attributes, filters, joins, statistics; vector geometry (buffer, clip, dissolve,
   polygon overlay, spatial joins, reprojection with the IGN grids, validation…); rasters (GeoTIFF / COG, JPEG 2000,
   NetCDF, STAC search; calculator, terrain analysis, contours, zonal statistics…). [Catalogue](docs/en/catalogue.md)
@@ -188,7 +188,8 @@ Main open source libraries used:
 - **Data engine**: [DuckDB](https://duckdb.org) and its Spatial extension, [Apache Arrow](https://arrow.apache.org),
   [GDAL](https://gdal.org) (through [pyogrio](https://pyogrio.readthedocs.io) and
   [Rasterio](https://rasterio.readthedocs.io)), [Shapely](https://shapely.readthedocs.io) / GEOS,
-  [PROJ](https://proj.org) / pyproj, [NumPy](https://numpy.org)
+  [PROJ](https://proj.org) / pyproj, [NumPy](https://numpy.org), [laspy](https://laspy.readthedocs.io) /
+  [lazrs](https://github.com/laz-rs/laz-rs-python)
 - **Databases**: [psycopg](https://www.psycopg.org), [python-oracledb](https://python-oracledb.readthedocs.io),
   SQLite, [SQLAlchemy](https://www.sqlalchemy.org)
 - **Backend**: [FastAPI](https://fastapi.tiangolo.com), [Uvicorn](https://www.uvicorn.org),

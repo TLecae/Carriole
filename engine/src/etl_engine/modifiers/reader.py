@@ -107,6 +107,8 @@ class Reader(Modifier):
         patterns = self._patterns()
         if not patterns:
             raise ConfigError("chemin du fichier non renseigné")
+        if any(p.lower().endswith((".las", ".laz")) for p in patterns):
+            raise ConfigError("nuage de points : le lire avec « Lecture de nuages de points » (PointCloudReader)")
         return self.params.format if self.params.format != "auto" else formats.detect(patterns[0])
 
     def _options(self) -> dict[str, Any]:

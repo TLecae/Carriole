@@ -40,6 +40,8 @@ Ouverte Etalab 2.0).
 | idna | 3.20 | BSD-3-Clause |
 | iniconfig | 2.3.1 | MIT |
 | jiter | 0.17.0 | MIT |
+| laspy | 2.7.0 | BSD-2-Clause |
+| lazrs | 0.9.0 | MIT |
 | markdown-it-py | 4.2.0 | MIT License |
 | mdurl | 0.1.2 | MIT License |
 | numexpr | 2.14.2 | MIT |

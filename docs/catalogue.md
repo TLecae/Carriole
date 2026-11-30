@@ -13,6 +13,7 @@ Page générée par `etl modifiers doc` : ne pas la modifier à la main.
 | Jointures | [Jointure attributaire](#joinbyfield), [Plus proches voisines](#joinbynearest), [Point dans polygone](#pointsinpolygons), [Relateur spatial](#joinbylocation), [SQL (par entité)](#databasequeryperfeature) |
 | Lecture | [Lecture CSV](#csvreader), [Lecture DXF (AutoCAD)](#dxfreader), [Lecture Excel](#excelreader), [Lecture FlatGeobuf](#flatgeobufreader), [Lecture GeoJSON](#geojsonreader), [Lecture GeoPackage](#geopackagereader), [Lecture (Geo)Parquet](#geoparquetreader), [Lecture MapInfo](#mapinforeader), [Lecture Oracle](#oraclereader), [Lecture PostgreSQL / PostGIS](#postgresreader), [Lecture SQLite / SpatiaLite](#spatialitereader), [Lecture Shapefile](#shapefilereader) |
 | Lots et variables | [Lancer un flux](#runflow), [Lire les fichiers listés](#readlistedfiles), [Lister des fichiers](#listfiles), [Poser des variables](#setvariables), [Écrire un fichier par groupe](#splittofiles) |
+| Nuages de points | [Lecture de nuages de points](#pointcloudreader) |
 | Rasters | [Analyse de terrain (pente, exposition, ombrage)](#terrainanalysis), [Calculatrice de rasters](#rastercalculator), [Courbes de niveau](#contour), [Découpe de rasters](#cliprasterbymask), [Empiler des bandes](#stackbands), [Entités vers raster](#rasterize), [Lecture de rasters](#rasterreader), [Mosaïque et composite de rasters](#mergerasters), [Raster vers polygones](#polygonize), [Recherche STAC](#stacsearch), [Reclasser un raster](#reclassifyraster), [Reprojection de rasters](#warpraster), [Rééchantillonner / aligner](#resampleraster), [Statistiques de rasters](#rasterstatistics), [Statistiques zonales](#zonalstatistics), [Valeur du raster sous des points](#samplerastervalues), [Écriture de rasters](#rasterwriter) |
 | Écriture | [Écriture CSV](#csvwriter), [Écriture DXF (AutoCAD)](#dxfwriter), [Écriture Excel](#excelwriter), [Écriture FlatGeobuf](#flatgeobufwriter), [Écriture GeoJSON](#geojsonwriter), [Écriture GeoPackage](#geopackagewriter), [Écriture (Geo)Parquet](#geoparquetwriter), [Écriture MapInfo](#mapinfowriter), [Écriture Oracle](#oraclewriter), [Écriture PostgreSQL / PostGIS](#postgreswriter), [Écriture SQLite / SpatiaLite](#spatialitewriter), [Écriture Shapefile](#shapefilewriter) |
 
@@ -1386,6 +1387,25 @@ Les entités passent sans changement. Les variables posées ici s'utilisent dans
 | <a id="splittofiles-compression"></a>Compression ((Geo)Parquet) | Compression des fichiers (Geo)Parquet. | `zstd` |
 | <a id="splittofiles-partition_by"></a>Partitionner par ((Geo)Parquet) | Colonnes dont chaque valeur donne un sous-dossier de chaque fichier. |  |
 | <a id="splittofiles-column_order"></a>Ordre des colonnes | Colonnes écrites d'abord, dans cet ordre ; les autres suivent dans l'ordre reçu. |  |
+
+## Nuages de points
+
+<a id="pointcloudreader"></a>
+
+### Lecture de nuages de points — `PointCloudReader`
+
+Référence un ou plusieurs nuages de points LiDAR (LAS, LAZ, COPC) : une entité par fichier.
+
+- **Entrées** : aucune — **Sorties** : `output` — **Traitement** : au fil de l'eau
+
+Les points ne sont pas lus : chaque entité décrit un fichier (format, nombre de points, système de coordonnées, altitudes minimale et maximale, champs disponibles), d'après son en-tête, et porte son emprise comme géométrie : des milliers de dalles se référencent en quelques secondes, se voient sur la carte et se filtrent (par exemple avec ExtractByLocation sur une zone d'étude) avant d'être calculées. Le chemin accepte un fichier, un motif (D:/lidar/*.laz, **/*.copc.laz) ou une liste (« Autres fichiers »). « Système de coordonnées » remplace celui des fichiers (s'il manque ou s'il est faux) ; pour un système composé (Lambert-93 + altitude NGF), seule la partie plane est gardée.
+
+| Paramètre | Rôle | Défaut |
+| --- | --- | --- |
+| <a id="pointcloudreader-path"></a>Fichier | Fichier ou motif (*.laz, **/*.las). |  |
+| <a id="pointcloudreader-paths"></a>Autres fichiers | Fichiers ou motifs lus en plus de « Fichier ». |  |
+| <a id="pointcloudreader-crs"></a>Système de coordonnées | Vide = celui des fichiers. |  |
+| <a id="pointcloudreader-add_filename"></a>Ajouter le nom du fichier | Ajoute l'attribut « filename ». | true |
 
 ## Rasters
 

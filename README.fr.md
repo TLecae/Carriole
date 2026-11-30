@@ -28,7 +28,8 @@ installer. Sur une machine partagée, plusieurs utilisateurs travaillent dans le
 
 - **Formats**, en lecture et en écriture : PostgreSQL/PostGIS, GeoPackage, Shapefile, MapInfo, DXF (AutoCAD), GeoJSON,
   (Geo)Parquet (local ou en https), FlatGeobuf, CSV (WKT ou X/Y), Excel ; bases Oracle et SQLite / SpatiaLite ;
-  rasters GeoTIFF / COG, JPEG 2000, NetCDF, catalogues STAC : [formats](docs/formats.md).
+  rasters GeoTIFF / COG, JPEG 2000, NetCDF, catalogues STAC ; nuages de points LiDAR LAS, LAZ, COPC (lecture) :
+  [formats](docs/formats.md).
 - **Une centaine de modificateurs** : attributs, filtres, jointures, statistiques ; géométrie (zone tampon,
   découpage, fusion, superposition de polygones, jointures spatiales, reprojection avec les grilles de l'IGN,
   validation…) ; rasters (calculatrice, relief, courbes de niveau, statistiques zonales…) : [catalogue](docs/catalogue.md).
@@ -173,7 +174,8 @@ Principales bibliothèques libres utilisées :
 - **Moteur de données** : [DuckDB](https://duckdb.org) et son extension Spatial, [Apache Arrow](https://arrow.apache.org),
   [GDAL](https://gdal.org) (par [pyogrio](https://pyogrio.readthedocs.io) et
   [Rasterio](https://rasterio.readthedocs.io)), [Shapely](https://shapely.readthedocs.io) / GEOS,
-  [PROJ](https://proj.org) / pyproj, [NumPy](https://numpy.org)
+  [PROJ](https://proj.org) / pyproj, [NumPy](https://numpy.org), [laspy](https://laspy.readthedocs.io) /
+  [lazrs](https://github.com/laz-rs/laz-rs-python)
 - **Bases de données** : [psycopg](https://www.psycopg.org), [python-oracledb](https://python-oracledb.readthedocs.io),
   SQLite, [SQLAlchemy](https://www.sqlalchemy.org)
 - **Serveur local** : [FastAPI](https://fastapi.tiangolo.com), [Uvicorn](https://www.uvicorn.org),

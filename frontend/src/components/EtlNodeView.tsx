@@ -20,6 +20,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   Jointures: "#5f7f0e", // olive
   Calculs: "#7a4b26", // brun
   Rasters: "#8f6700", // ocre
+  "Nuages de points": "#a21caf", // magenta
   "Lots et variables": "#1f2a44", // bleu nuit
   Composants: "#0e7490", // cyan
 };

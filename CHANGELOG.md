@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- PointCloudReader, a new modifier (category *Point clouds*): references LiDAR point clouds (LAS, LAZ, COPC) from
+  their headers, one feature per file with its extent, point count, elevation range and coordinate system (the
+  horizontal part of a compound one). LAZ is decompressed by laspy and lazrs, on the cores of the engine budget; no
+  system library is needed (ADR 0061). The generic file reader points to it for a `.las` or `.laz` path.
+
 ## 0.2.3
 
 - Editor: renaming a published parameter or a flow variable updates its `${NAME}` references in the nodes and in the

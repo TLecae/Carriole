@@ -22,6 +22,8 @@ dependencies = [
     "numexpr>=2.10",
     "pystac-client>=0.8",
     "contourpy>=1.3",
+    "laspy>=2.6",  # nuages de points LAS/LAZ (en-têtes, lecture par paquets)
+    "lazrs>=0.9",  # décompression LAZ de laspy, sans bibliothèque système
 ]
 
 [project.scripts]

@@ -13,6 +13,7 @@
 | PostgreSQL / PostGIS | oui (table, vue, requête) | oui (create, overwrite, append, truncate, upsert) | PostgresReader / PostgresWriter | connexions nommées |
 | Oracle | oui (table, vue, requête) | oui (mêmes modes) | OracleReader / OracleWriter | connexions nommées ; SDO_GEOMETRY |
 | SQLite / SpatiaLite | oui (table ou requête SQL) | oui (plusieurs tables, ajout) | SpatiaLiteReader / SpatiaLiteWriter | fichiers .sqlite, .db |
+| Nuages de points LAS, LAZ, COPC | oui (en-têtes ; les points sont lus par les calculs) | non | PointCloudReader | une entité par fichier, voir ci-dessous |
 
 ## Shapefile
 
@@ -148,3 +149,14 @@ géométriques sont lues en WKT. Correspondance des types :
   type explicitement si les données sont hétérogènes.
 
 Mesuré sur le poste de dev (1 M de points, 3 attributs) : écriture 12 s, lecture 3 s.
+
+## Nuages de points (LAS, LAZ, COPC)
+
+- `PointCloudReader` lit l'en-tête de chaque fichier, pas ses points : une entité par fichier, avec son emprise
+  comme géométrie et une colonne `pointcloud` (format, version, format de points, nombre de points, système de
+  coordonnées, altitudes minimale et maximale, champs). Des milliers de dalles se référencent en quelques secondes,
+  puis se filtrent comme des entités (ExtractByLocation sur une zone d'étude…).
+- LAS 1.0 à 1.4, LAZ (décompression multicœur par lazrs) et COPC (lu comme un LAZ).
+- Système de coordonnées : celui de l'en-tête (WKT ou GeoTIFF) ; d'un système composé (Lambert-93 + altitude NGF), seule
+  la partie plane est gardée. « Système de coordonnées » le remplace s'il manque ou s'il est faux.
+- Le lecteur générique refuse un `.las` ou un `.laz` et renvoie vers `PointCloudReader`.
