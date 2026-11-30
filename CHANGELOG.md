@@ -6,6 +6,11 @@
   their headers, one feature per file with its extent, point count, elevation range and coordinate system (the
   horizontal part of a compound one). LAZ is decompressed by laspy and lazrs, on the cores of the engine budget; no
   system library is needed (ADR 0061). The generic file reader points to it for a `.las` or `.laz` path.
+- PointCloudToRaster, a new modifier: DTM, DSM, intensity, point count or density, majority class from point clouds
+  (max, min, mean, median, majority per pixel; classes and returns filters, noise left out). Tiles share a common grid
+  and the pixels two files share are computed from the points of both, so the mosaic has no seam; gaps can be filled
+  up to a distance (under buildings for a DTM), across tiles. The result is a raster port: CHM with RasterCalculator,
+  building heights with ZonalStatistics. Benchmark: `bench/run.py` cases `lidar_mns`, `lidar_mnt`, `lidar_median`.
 
 ## 0.2.3
 

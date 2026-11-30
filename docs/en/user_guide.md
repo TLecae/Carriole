@@ -292,6 +292,29 @@ read window by window, so memory does not depend on the size of the image.
   Selecting another row of the table switches raster.
 - Remote images (STAC, COG) go through the workstation proxy and are only read by ranges.
 
+### Point clouds (LiDAR)
+
+Like a raster, **a point cloud port holds one file per row** (LAS, LAZ or COPC): the row describes the file from its
+header (point count, elevations, coordinate system) and carries its extent. Points stay in the files; they are read in
+chunks, within the memory set in *Settings → Computation*.
+
+- **Read**: `PointCloudReader` (file, `D:/donnees/lidar/*.laz` pattern). Thousands of tiles are referenced in a few
+  seconds; keep those of a study area with `ExtractByLocation`.
+- **To a raster**: `PointCloudToRaster`, one value per pixel. The result is a raster like any other (calculator, slope,
+  contours, zonal statistics…).
+  - DSM (surface): value `z`, computation `max`, all classes.
+  - DTM (ground): value `z`, computation `mean`, classes `2` (ground) and `9` (water), "Fill gaps up to" 30 to 50 m to
+    pass under buildings.
+  - CHM (height above ground): DSM and DTM in `RasterCalculator` (two inputs `a` and `b`, expression `a_mns - b_mnt`
+    with the band names `mns` and `mnt`).
+  - Building heights: `ZonalStatistics` of the CHM under the building footprints (`median` or `max`).
+  - Also: intensity, point count or density per pixel, majority class.
+- Neighbouring tiles join without a seam: pixels are aligned on a common grid, and those two files share (a boundary
+  that is not a multiple of the pixel, overlapping flight strips) are computed from the points of both. Noise (classes 7
+  and 18) is left out by default.
+- Point clouds must already be classified (ground, vegetation, buildings…), as published data is (IGN LiDAR HD, for
+  instance). Carriole does not classify points.
+
 ## 12. The AI assistant
 
 The **✨ Assistant** button opens a panel where you describe what you want in French or English: build a flow, explain an

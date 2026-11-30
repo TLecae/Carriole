@@ -4,7 +4,9 @@
 - `parcelles_N` : une grille de parcelles jointives (N/10), sommets intermédiaires sur les côtés ;
 - `zones_N` : des disques qui se chevauchent (N/100), recouvrement moyen 2 ;
 - `mnt.tif` : un raster de 3000 × 2000 pixels de 100 m ;
-- `large_N` : N lignes de 200 colonnes, surtout du texte, sans géométrie (table d'attributs volumineuse).
+- `large_N` : N lignes de 200 colonnes, surtout du texte, sans géométrie (table d'attributs volumineuse) ;
+- `lidar_N/` : 4 dalles LAZ de 1 km² (2 × 2), 10 × N points en tout, classées (sol, végétation, bâtiments, bruit).
+  De vraies dalles (LiDAR HD…) peuvent remplacer ce dossier : `bench/data/` n'est pas versionné.
 
 python bench/generate.py 1000000          # -> bench/data/points_1000000.parquet (et les autres jeux)
 """
@@ -79,6 +81,46 @@ def generate_fused(m: int, path: Path, seed: int = 3) -> Path:
     disks = shapely.buffer(shapely.points(rng.uniform(0, side, m), rng.uniform(0, side, m)), 160, quad_segs=4)
     fused = shapely.transform(shapely.union_all(disks), lambda xy: xy + [XMIN, YMIN])
     return _write(pa.table({"id": [1], GEOM: pa.array([shapely.to_wkb(fused)], pa.binary())}), path)
+
+
+def generate_lidar(n: int, folder: Path, seed: int = 5) -> Path:
+    """4 dalles LAZ de 1 km² (n / 4 points chacune) : sol ondulé, îlots de bâtiments de 10 à 25 m, végétation, un peu
+    de bruit ; coordonnées au centimètre, Lambert-93."""
+    import laspy
+    import pyproj
+
+    rng = np.random.default_rng(seed)
+    folder.mkdir(parents=True, exist_ok=True)
+    per_tile = n // 4
+    for tx, ty in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        x0, y0 = 570_000 + tx * 1000, 6_280_000 + ty * 1000
+        header = laspy.LasHeader(point_format=6, version="1.4")
+        header.scales = [0.01, 0.01, 0.01]
+        header.offsets = [x0, y0, 0]
+        header.add_crs(pyproj.CRS("EPSG:2154"))
+        with laspy.open(folder / f"dalle_{x0 // 1000}_{y0 // 1000 + 1}.laz", mode="w", header=header) as writer:
+            for start in range(0, per_tile, CHUNK * 4):
+                size = min(CHUNK * 4, per_tile - start)
+                x = x0 + rng.random(size) * 999.99
+                y = y0 + rng.random(size) * 999.99
+                ground = 150 + 20 * np.sin(x / 200) * np.cos(y / 150)
+                block = ((np.floor(x / 50) * 7 + np.floor(y / 50) * 13) % 10) < 3  # 30 % des îlots bâtis
+                inner = (x % 50 > 8) & (x % 50 < 42) & (y % 50 > 8) & (y % 50 < 42)
+                building = block & inner
+                vegetation = ~building & (rng.random(size) < 0.25)
+                noise = rng.random(size) < 0.001
+                height = 10 + 15 * ((np.floor(x / 50) + np.floor(y / 50)) % 4) / 3
+                z = ground + np.where(building, height, 0) + np.where(vegetation, rng.random(size) * 15, 0)
+                z = np.where(noise, z + rng.normal(0, 50, size), z)
+                cls = np.select([noise, building, vegetation], [7, 6, 5], 2).astype("uint8")
+                points = laspy.ScaleAwarePointRecord.zeros(size, header=header)
+                points.x, points.y, points.z = x, y, z
+                points.classification = cls
+                points.intensity = rng.integers(0, 4000, size).astype("uint16")
+                points.return_number = np.ones(size, dtype="uint8")
+                points.number_of_returns = np.ones(size, dtype="uint8")
+                writer.write_points(points)
+    return folder
 
 
 def generate_raster(path: Path) -> Path:

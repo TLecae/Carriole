@@ -13,7 +13,7 @@ Page générée par `etl modifiers doc` : ne pas la modifier à la main.
 | Jointures | [Jointure attributaire](#joinbyfield), [Plus proches voisines](#joinbynearest), [Point dans polygone](#pointsinpolygons), [Relateur spatial](#joinbylocation), [SQL (par entité)](#databasequeryperfeature) |
 | Lecture | [Lecture CSV](#csvreader), [Lecture DXF (AutoCAD)](#dxfreader), [Lecture Excel](#excelreader), [Lecture FlatGeobuf](#flatgeobufreader), [Lecture GeoJSON](#geojsonreader), [Lecture GeoPackage](#geopackagereader), [Lecture (Geo)Parquet](#geoparquetreader), [Lecture MapInfo](#mapinforeader), [Lecture Oracle](#oraclereader), [Lecture PostgreSQL / PostGIS](#postgresreader), [Lecture SQLite / SpatiaLite](#spatialitereader), [Lecture Shapefile](#shapefilereader) |
 | Lots et variables | [Lancer un flux](#runflow), [Lire les fichiers listés](#readlistedfiles), [Lister des fichiers](#listfiles), [Poser des variables](#setvariables), [Écrire un fichier par groupe](#splittofiles) |
-| Nuages de points | [Lecture de nuages de points](#pointcloudreader) |
+| Nuages de points | [Lecture de nuages de points](#pointcloudreader), [Nuage de points vers raster](#pointcloudtoraster) |
 | Rasters | [Analyse de terrain (pente, exposition, ombrage)](#terrainanalysis), [Calculatrice de rasters](#rastercalculator), [Courbes de niveau](#contour), [Découpe de rasters](#cliprasterbymask), [Empiler des bandes](#stackbands), [Entités vers raster](#rasterize), [Lecture de rasters](#rasterreader), [Mosaïque et composite de rasters](#mergerasters), [Raster vers polygones](#polygonize), [Recherche STAC](#stacsearch), [Reclasser un raster](#reclassifyraster), [Reprojection de rasters](#warpraster), [Rééchantillonner / aligner](#resampleraster), [Statistiques de rasters](#rasterstatistics), [Statistiques zonales](#zonalstatistics), [Valeur du raster sous des points](#samplerastervalues), [Écriture de rasters](#rasterwriter) |
 | Écriture | [Écriture CSV](#csvwriter), [Écriture DXF (AutoCAD)](#dxfwriter), [Écriture Excel](#excelwriter), [Écriture FlatGeobuf](#flatgeobufwriter), [Écriture GeoJSON](#geojsonwriter), [Écriture GeoPackage](#geopackagewriter), [Écriture (Geo)Parquet](#geoparquetwriter), [Écriture MapInfo](#mapinfowriter), [Écriture Oracle](#oraclewriter), [Écriture PostgreSQL / PostGIS](#postgreswriter), [Écriture SQLite / SpatiaLite](#spatialitewriter), [Écriture Shapefile](#shapefilewriter) |
 
@@ -1406,6 +1406,27 @@ Les points ne sont pas lus : chaque entité décrit un fichier (format, nombre d
 | <a id="pointcloudreader-paths"></a>Autres fichiers | Fichiers ou motifs lus en plus de « Fichier ». |  |
 | <a id="pointcloudreader-crs"></a>Système de coordonnées | Vide = celui des fichiers. |  |
 | <a id="pointcloudreader-add_filename"></a>Ajouter le nom du fichier | Ajoute l'attribut « filename ». | true |
+
+<a id="pointcloudtoraster"></a>
+
+### Nuage de points vers raster — `PointCloudToRaster`
+
+Fait un raster d'un nuage de points : MNT, MNS, intensité, densité, classe majoritaire…
+
+- **Entrées** : `input` — **Sorties** : `output` — **Traitement** : bloquant (lit toutes les données avant de produire)
+
+Chaque pixel de « Taille du pixel » prend une valeur calculée sur les points qui y tombent : « Valeur » (z, intensity, classification) réduite par « Calcul par pixel » (max, min, mean, median, majority : la valeur la plus fréquente), ou le nombre de points (count) ou leur densité (density : points par unité de surface). Recettes : MNS = z, max, toutes les classes ; MNT = z, mean, classes 2 (sol) et 9 (eau), avec « Combler les trous jusqu'à » quelques dizaines de mètres pour passer sous les bâtiments ; MNH = MNS - MNT dans RasterCalculator, puis hauteur des bâtiments avec ZonalStatistics (median ou max). Les pixels sont alignés sur une grille commune (multiples de la taille du pixel) : les dalles voisines se raccordent sans couture, et le comblement tient compte des dalles voisines. Le bruit (classes 7 et 18) et les points retenus (withheld) sont écartés, sauf si « Classes » les demande. Pour être assemblées, les dalles doivent avoir le même système de coordonnées. Les points sont lus par paquets dans la mémoire réglée dans Paramètres → Calcul ; median et majority gardent en mémoire les points d'une dalle.
+
+| Paramètre | Rôle | Défaut |
+| --- | --- | --- |
+| <a id="pointcloudtoraster-cell_size"></a>Taille du pixel | Dans l'unité du système des nuages (mètres en Lambert-93). | `1.0` |
+| <a id="pointcloudtoraster-value"></a>Valeur | z (altitude), intensity, classification, count (nombre de points) ou density (par unité de surface). | `z` |
+| <a id="pointcloudtoraster-method"></a>Calcul par pixel | max (MNS), min, mean (MNT), median ou majority ; sans effet pour count et density. | `max` |
+| <a id="pointcloudtoraster-classes"></a>Classes | Codes ASPRS gardés (2 : sol, 6 : bâtiment, 9 : eau…) ; vide = toutes sauf le bruit (7, 18). |  |
+| <a id="pointcloudtoraster-returns"></a>Retours | all (tous), first (premiers), last (derniers) ou single (uniques). | `all` |
+| <a id="pointcloudtoraster-fill_distance"></a>Combler les trous jusqu'à | Distance (unité du système) jusqu'où les pixels sans point sont interpolés ; 0 = aucun comblement. | `0.0` |
+| <a id="pointcloudtoraster-mosaic"></a>Assembler les dalles | Un seul raster pour tous les fichiers ; décoché : un raster par fichier, avec ses attributs. | true |
+| <a id="pointcloudtoraster-band_name"></a>Nom de la bande | Vide = le nom de la valeur ; sert dans RasterCalculator. |  |
 
 ## Rasters
 

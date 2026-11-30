@@ -30,7 +30,8 @@ map.</p>
   databases; LiDAR point clouds (LAS, LAZ, COPC) are read. [Formats](docs/formats.md)
 - **About a hundred modifiers**: attributes, filters, joins, statistics; vector geometry (buffer, clip, dissolve,
   polygon overlay, spatial joins, reprojection with the IGN grids, validation…); rasters (GeoTIFF / COG, JPEG 2000,
-  NetCDF, STAC search; calculator, terrain analysis, contours, zonal statistics…). [Catalogue](docs/en/catalogue.md)
+  NetCDF, STAC search; calculator, terrain analysis, contours, zonal statistics…); LiDAR point clouds to DTM, DSM,
+  intensity or density rasters. [Catalogue](docs/en/catalogue.md)
 - **Inspector**: the output of any node on a table (column filters, sorting, SQL `WHERE`) and a map (colors by
   attribute, OpenStreetMap, satellite imagery or your own tile server), with the selection shared between the two.
   Queries run in DuckDB and the map is drawn from vector tiles, so large datasets stay usable.

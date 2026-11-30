@@ -310,6 +310,29 @@ pixels restent dans les fichiers et ne sont lus que par fenêtres, donc la mémo
   bande au pixel visé. Sélectionner une autre ligne de la table change de raster.
 - Les images distantes (STAC, COG) passent par le proxy du poste et ne sont lues que par plages.
 
+### Nuages de points (LiDAR)
+
+Comme un raster, **un port nuage de points contient un fichier par ligne** (LAS, LAZ ou COPC) : la ligne décrit le
+fichier d'après son en-tête (nombre de points, altitudes, système de coordonnées) et porte son emprise. Les points
+restent dans les fichiers ; ils sont lus par paquets, dans la mémoire réglée dans *Paramètres → Calcul*.
+
+- **Lire** : `PointCloudReader` (fichier, motif `D:/donnees/lidar/*.laz`). Des milliers de dalles se référencent en
+  quelques secondes ; on garde celles d'une zone d'étude avec `ExtractByLocation`.
+- **Vers un raster** : `PointCloudToRaster`, une valeur par pixel. Le résultat est un raster comme les autres
+  (calculatrice, pente, courbes de niveau, statistiques zonales…).
+  - MNS (surface) : valeur `z`, calcul `max`, toutes les classes.
+  - MNT (sol) : valeur `z`, calcul `mean`, classes `2` (sol) et `9` (eau), « Combler les trous jusqu'à » 30 à 50 m
+    pour passer sous les bâtiments.
+  - MNH (hauteur au-dessus du sol) : MNS et MNT dans `RasterCalculator` (deux entrées `a` et `b`, expression
+    `a_mns - b_mnt` avec les noms de bande `mns` et `mnt`).
+  - Hauteur des bâtiments : `ZonalStatistics` du MNH sous les emprises des bâtiments (`median` ou `max`).
+  - Aussi : intensité, nombre ou densité de points par pixel, classe majoritaire.
+- Les dalles voisines se raccordent sans couture : les pixels sont alignés sur une grille commune, et ceux que deux
+  fichiers se partagent (limite hors multiple du pixel, bandes de vol qui se recouvrent) sont calculés sur les points
+  des deux. Le bruit (classes 7 et 18) est écarté par défaut.
+- Les nuages doivent être déjà classés (sol, végétation, bâtiments…) : c'est le cas des données diffusées (LiDAR HD de
+  l'IGN, par exemple). Carriole ne classe pas les points.
+
 ## 12. L'assistant IA
 
 Le bouton **✨ Assistant** ouvre un panneau où l'on décrit ce que l'on veut en français ou en anglais : créer un flux, expliquer

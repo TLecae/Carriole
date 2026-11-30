@@ -149,12 +149,26 @@ def open_points(uri: str, fields: Iterable[str] = ()) -> laspy.LasReader:
         raise ConfigError(f"nuage de points illisible : {uri} ({exc})") from exc
 
 
+def class_mask(cls: np.ndarray, classes: Sequence[int]) -> np.ndarray:
+    """Points des `classes` (vide = toutes sauf le bruit) : quelques comparaisons directes, une table au-delà
+    (`np.isin` est dix fois plus lent sur des dizaines de millions de points)."""
+    if not classes:
+        return (cls != NOISE[0]) & (cls != NOISE[1])
+    if len(classes) <= 4:
+        mask = cls == classes[0]
+        for code in classes[1:]:
+            mask |= cls == code
+        return mask
+    table = np.zeros(256, dtype=bool)
+    table[list(classes)] = True
+    return table[cls]
+
+
 def keep_mask(points: Any, classes: Sequence[int], returns: str) -> np.ndarray:
     """Points gardés d'un paquet : `classes` (vide = toutes sauf le bruit), jamais les points retenus (*withheld*),
     et les retours demandés (all, first, last, single)."""
-    cls = np.asarray(points.classification)
-    keep = np.isin(cls, classes) if classes else ~np.isin(cls, NOISE)
-    keep &= ~np.asarray(points.withheld, dtype=bool)
+    keep = class_mask(np.asarray(points.classification), classes)
+    keep &= np.asarray(points.withheld) == 0
     if returns != "all":
         number = np.asarray(points.return_number)
         count = np.asarray(points.number_of_returns)

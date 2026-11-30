@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from generate import (  # noqa: E402
     convert_points,
     generate,
+    generate_lidar,
     generate_parcels,
     generate_raster,
     generate_wide,
@@ -53,16 +54,18 @@ TARGETS = {
 }
 
 
-def datasets(n: int) -> dict[str, Path]:
-    """Les jeux du banc pour `n` points (générés au premier usage)."""
+def datasets(n: int, cases: list[str] | None = None) -> dict[str, Path]:
+    """Les jeux du banc pour `n` points (générés au premier usage ; les dalles LiDAR seulement pour les cas lidar)."""
     files = {
         "points": (DATA / f"points_{n}.parquet", lambda p: generate(n, p)),
         "parcelles": (DATA / f"parcelles_{n // 10}.parquet", lambda p: generate_parcels(n // 10, p)),
         "zones": (DATA / f"zones_{n // 100}.parquet", lambda p: generate_zones(n // 100, p)),
         "mnt": (DATA / "mnt.tif", generate_raster),
+        "lidar": (DATA / f"lidar_{n}", lambda p: generate_lidar(10 * n, p)),
     }
-    for path, make in files.values():
-        if not path.exists():
+    lidar = cases is None or any(c.startswith("lidar") for c in cases)
+    for name, (path, make) in files.items():
+        if not path.exists() and (name != "lidar" or lidar):
             t0 = time.perf_counter()
             make(path)
             print(f"jeu généré en {time.perf_counter() - t0:.1f} s : {path}")
@@ -216,6 +219,16 @@ def zonal(d: dict[str, Path], out: Path) -> Flow:
     return _flow(nodes, links)
 
 
+def lidar(d: dict[str, Path], out: Path, params: dict) -> Flow:
+    """4 dalles LAZ → raster (MNS, MNT comblé, médiane) ; le port écrit est la table du raster (une ligne)."""
+    nodes = [
+        {"id": "r", "type": "PointCloudReader", "params": {"path": str(d["lidar"] / "*.laz")}},
+        {"id": "x", "type": "PointCloudToRaster", "params": {"cell_size": 0.5, **params}},
+        _write(out, "lidar"),
+    ]
+    return _flow(nodes, [("r", "output", "x", "input"), ("x", "output", "write", "input")])
+
+
 CASES: dict[str, Callable[[dict[str, Path], Path], Flow]] = {
     **{
         name: (lambda d, out, name=name: simple(name, d, out))
@@ -249,6 +262,9 @@ CASES: dict[str, Callable[[dict[str, Path], Path], Flow]] = {
     ),
     "superposition": lambda d, out: one_input("OverlayPolygons", {}, d["zones"], "Area", out),
     "zonal": zonal,
+    "lidar_mns": lambda d, out: lidar(d, out, {}),
+    "lidar_mnt": lambda d, out: lidar(d, out, {"method": "mean", "classes": [2], "fill_distance": 30}),
+    "lidar_median": lambda d, out: lidar(d, out, {"method": "median"}),
     "large_filtre": lambda d, out: large(d, out, "filtre"),
     "large_chaine": lambda d, out: large(d, out, "chaine"),
     "large_stats": lambda d, out: large(d, out, "stats"),
@@ -334,7 +350,7 @@ def main() -> None:
     args = [a for a in args if a != tag]
     n = int(args[0]) if args else 1_000_000
     cases = args[1].split(",") if len(args) > 1 else [*CASES, "deux_runs", *(f"lecture_{f}" for f in READERS)]
-    d = datasets(n)
+    d = datasets(n, args[1].split(",") if len(args) > 1 else None)
     registry = Registry.discover()
     rows = []
     for case in cases:

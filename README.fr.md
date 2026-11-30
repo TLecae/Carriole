@@ -32,7 +32,8 @@ installer. Sur une machine partagée, plusieurs utilisateurs travaillent dans le
   [formats](docs/formats.md).
 - **Une centaine de modificateurs** : attributs, filtres, jointures, statistiques ; géométrie (zone tampon,
   découpage, fusion, superposition de polygones, jointures spatiales, reprojection avec les grilles de l'IGN,
-  validation…) ; rasters (calculatrice, relief, courbes de niveau, statistiques zonales…) : [catalogue](docs/catalogue.md).
+  validation…) ; rasters (calculatrice, relief, courbes de niveau, statistiques zonales…) ; nuages de points LiDAR
+  vers des rasters (MNT, MNS, intensité, densité) : [catalogue](docs/catalogue.md).
 - **Inspecteur** : la sortie de chaque nœud sur une table (filtres par colonne, tri, `WHERE` SQL) et sur une carte
   (couleurs selon un attribut, OpenStreetMap, photographies aériennes ou serveur de tuiles personnalisé), sélection
   partagée entre les deux. Les requêtes passent par DuckDB et la carte est dessinée en tuiles vectorielles : un gros
