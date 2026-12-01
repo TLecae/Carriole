@@ -168,7 +168,7 @@ export function Canvas() {
       }}
     >
       <ReactFlow<AppNode, AppEdge>
-        colorMode={theme}
+        forceColorMode={theme}
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}

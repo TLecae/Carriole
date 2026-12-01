@@ -1,4 +1,4 @@
-import { applyEdgeChanges, applyNodeChanges, type Connection, type EdgeChange, type NodeChange } from "@xyflow/react";
+import type { Connection, EdgeChangeset, NodeChangeset } from "@xyflow/react";
 import { create } from "zustand";
 import { ApiError, api, currentEmail, subscribeRun } from "../api/client";
 import { onConnection } from "../api/connection";
@@ -80,8 +80,8 @@ interface EditorState {
   setNotice: (n: Notice) => void;
   setCaching: (on: boolean) => void;
 
-  onNodesChange: (changes: NodeChange<AppNode>[]) => void;
-  onEdgesChange: (changes: EdgeChange<AppEdge>[]) => void;
+  onNodesChange: (changeset: NodeChangeset<AppNode>) => void;
+  onEdgesChange: (changeset: EdgeChangeset<AppEdge>) => void;
   onConnect: (c: Connection) => void;
   beginDrag: () => void;
   addNode: (type: string, position: { x: number; y: number }) => string | null;
@@ -382,9 +382,10 @@ export const useEditor = create<EditorState>((set, get) => {
     },
 
     // ---------------------------------------------------------------- édition du graphe
-    onNodesChange: (changes) => {
+    onNodesChange: (changeset) => {
+      const changes = changeset.toArray();
       if (changes.some((c) => c.type === "remove")) commit();
-      let nodes = applyNodeChanges(changes, get().nodes);
+      let nodes = changeset.applyTo(get().nodes);
       const removed = new Set(changes.filter((c) => c.type === "remove").map((c) => c.id));
       if (removed.size) {
         nodes = nodes.map((n) =>
@@ -395,10 +396,11 @@ export const useEditor = create<EditorState>((set, get) => {
       set({ nodes });
       if (changes.some((c) => c.type === "remove" || (c.type === "position" && c.dragging === false))) touch();
     },
-    onEdgesChange: (changes) => {
-      if (changes.some((c) => c.type === "remove")) commit();
-      set({ edges: applyEdgeChanges(changes, get().edges) });
-      if (changes.some((c) => c.type === "remove")) touch();
+    onEdgesChange: (changeset) => {
+      const removing = changeset.getByType("remove").length > 0;
+      if (removing) commit();
+      set({ edges: changeset.applyTo(get().edges) });
+      if (removing) touch();
     },
     onConnect: (c) => {
       if (!c.source || !c.target || c.source === c.target) return;
