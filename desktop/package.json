@@ -17,9 +17,9 @@
     "test": "tsc && playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^24.0.0",
-    "electron": "^45.1.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
     "rcedit": "^5.0.2",
     "typescript": "^7.0.2"
