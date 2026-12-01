@@ -11,6 +11,8 @@
   and the pixels two files share are computed from the points of both, so the mosaic has no seam; gaps can be filled
   up to a distance (under buildings for a DTM), across tiles. The result is a raster port: CHM with RasterCalculator,
   building heights with ZonalStatistics. Benchmark: `bench/run.py` cases `lidar_mns`, `lidar_mnt`, `lidar_median`.
+- Dependencies: @xyflow/react 13 for the canvas, i18next 27, Electron 45.5, and the Python and npm dependencies
+  updated; third-party notices regenerated.
 
 ## 0.2.3
 

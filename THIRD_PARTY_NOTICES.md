@@ -16,7 +16,7 @@ Ouverte Etalab 2.0).
 | affine | 3.0.1 | BSD-3-Clause |
 | annotated-doc | 0.0.5 | MIT |
 | annotated-types | 0.8.0 | MIT |
-| anthropic | 2.3.0 | Apache Software License |
+| anthropic | 2.14.0 | Apache Software License |
 | anyio | 4.15.1 | MIT |
 | attrs | 26.1.0 | MIT |
 | certifi | 2026.7.22 | Mozilla Public License 2.0 (MPL 2.0) |
@@ -27,14 +27,14 @@ Ouverte Etalab 2.0).
 | contourpy | 1.4.0 | BSD-3-Clause |
 | cryptography | 50.0.2 | Apache-2.0 OR BSD-3-Clause |
 | docstring-parser | 0.18.0 | MIT License |
-| duckdb | 2.0.0 | MIT License |
+| duckdb | 2.0.1 | MIT License |
 | et-xmlfile | 2.0.0 | MIT License |
-| fastapi | 0.162.0 | MIT |
+| fastapi | 0.165.0 | MIT |
 | h11 | 0.16.0 | MIT License |
 | httpcore | 1.0.9 | BSD-3-Clause |
 | httpcore2 | 2.13.1 | BSD-3-Clause |
 | httptools | 0.8.0 | MIT |
-| httpx | 0.28.1 | BSD License |
+| httpx | 0.29.0 | BSD-3-Clause |
 | httpx2 | 2.13.1 | BSD-3-Clause |
 | httpx2-jsfetch | 1.0 | voir PyPI (paquet propre à une autre plateforme) |
 | idna | 3.20 | BSD-3-Clause |
@@ -45,20 +45,20 @@ Ouverte Etalab 2.0).
 | markdown-it-py | 4.2.0 | MIT License |
 | mdurl | 0.1.2 | MIT License |
 | numexpr | 2.14.2 | MIT |
-| numpy | 2.5.4 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
-| openai | 3.41.0 | Apache-2.0 |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| openai | 3.60.0 | Apache-2.0 |
 | openpyxl | 3.1.5 | MIT License |
 | opentelemetry-api | 1.45.1 | Apache-2.0 |
-| oracledb | 26.1.0 | UPL-1.0 OR Apache-2.0 |
+| oracledb | 26.2.0 | UPL-1.0 OR Apache-2.0 |
 | packaging | 26.3 | Apache-2.0 OR BSD-2-Clause |
 | pluggy | 1.6.0 | MIT License |
 | psutil | 7.2.2 | BSD-3-Clause |
 | psycopg | 3.3.6 | LGPL-3.0-only — LGPL : bibliothèque non modifiée, source sur https://github.com/psycopg/psycopg |
 | psycopg-binary | 3.3.6 | LGPL-3.0-only — LGPL : bibliothèque non modifiée, source sur https://github.com/psycopg/psycopg |
-| pyarrow | 26.0.0 | Apache-2.0 |
+| pyarrow | 26.0.1 | Apache-2.0 |
 | pycparser | 3.0 | BSD-3-Clause |
-| pydantic | 2.14.1 | MIT |
-| pydantic-core | 2.50.1 | MIT |
+| pydantic | 2.14.4 | MIT |
+| pydantic-core | 2.50.5 | MIT |
 | pygments | 2.21.0 | BSD-2-Clause |
 | pyogrio | 0.13.0 | MIT License |
 | pyparsing | 3.3.3 | MIT |
@@ -100,10 +100,10 @@ Ouverte Etalab 2.0).
 | shellingham | 1.5.4 | ISC License (ISCL) |
 | six | 1.17.0 | MIT License |
 | sniffio | 1.3.1 | MIT License, Apache Software License |
-| sqlalchemy | 2.1.6 | MIT |
+| sqlalchemy | 2.1.9 | MIT |
 | starlette | 1.7.0 | BSD-3-Clause |
 | truststore | 0.10.4 | MIT |
-| typer | 0.27.3 | MIT |
+| typer | 0.29.3 | MIT |
 | typing-extensions | 4.16.0 | PSF-2.0 |
 | typing-inspection | 0.4.4 | MIT |
 | tzdata | 2026.5 | Apache-2.0 |
@@ -122,31 +122,29 @@ Ouverte Etalab 2.0).
 | @codemirror/lang-python | 6.2.1 | MIT |
 | @codemirror/lang-sql | 6.10.0 | MIT |
 | @codemirror/language | 6.13.1 | MIT |
-| @codemirror/lint | 6.9.7 | MIT |
+| @codemirror/lint | 6.9.8 | MIT |
 | @codemirror/search | 6.7.2 | MIT |
 | @codemirror/state | 6.7.6 | MIT |
 | @codemirror/streamparser | 6.0.0 | MIT |
-| @codemirror/view | 6.43.14 | MIT |
+| @codemirror/view | 6.44.2 | MIT |
 | @lezer/common | 1.5.3 | MIT |
 | @lezer/highlight | 1.2.5 | MIT |
 | @lezer/lr | 1.4.11 | MIT |
 | @lezer/python | 1.1.19 | MIT |
 | @mapbox/jsonlint-lines-primitives | 2.0.3 | MIT |
 | @mapbox/point-geometry | 1.1.0 | ISC |
-| @mapbox/tiny-sdf | 2.2.0 | BSD-2-Clause |
+| @mapbox/tiny-sdf | 2.3.0 | BSD-2-Clause |
 | @mapbox/unitbezier | 1.0.0 | BSD-2-Clause |
 | @mapbox/vector-tile | 3.0.0 | BSD-3-Clause |
-| @maplibre/geojson-vt | 6.1.2 | ISC |
-| @maplibre/maplibre-gl-style-spec | 26.4.4 | ISC |
+| @maplibre/geojson-vt | 7.0.1 | ISC |
+| @maplibre/maplibre-gl-style-spec | 26.11.0 | ISC |
 | @maplibre/mlt | 1.3.0 | (MIT OR Apache-2.0) |
-| @maplibre/vt-pbf | 4.3.2 | MIT |
+| @maplibre/vt-pbf | 4.3.3 | MIT |
 | @marijn/find-cluster-break | 1.0.4 | MIT |
-| @tanstack/react-virtual | 3.14.13 | MIT |
-| @tanstack/virtual-core | 3.17.11 | MIT |
 | @types/d3-color | 3.1.3 | MIT |
 | @types/d3-drag | 3.0.7 | MIT |
 | @types/d3-interpolate | 3.0.4 | MIT |
-| @types/d3-selection | 3.0.12 | MIT |
+| @types/d3-selection | 3.0.13 | MIT |
 | @types/d3-transition | 3.0.9 | MIT |
 | @types/d3-zoom | 3.0.9 | MIT |
 | @types/geojson | 7946.0.16 | MIT |
@@ -170,40 +168,39 @@ Ouverte Etalab 2.0).
 | @typescript/typescript-sunos-x64 | 7.0.2 | Apache-2.0 |
 | @typescript/typescript-win32-arm64 | 7.0.2 | Apache-2.0 |
 | @typescript/typescript-win32-x64 | 7.0.2 | Apache-2.0 |
-| @xyflow/react | 12.12.0 | MIT |
-| @xyflow/system | 0.0.83 | MIT |
+| @xyflow/react | 13.0.3 | MIT |
+| @xyflow/system | 1.0.1 | MIT |
 | bidi-js | 1.1.0 | MIT |
 | classcat | 5.0.5 | MIT |
 | codemirror | 6.0.2 | MIT |
 | crelt | 1.0.7 | MIT |
-| d3-color | 3.1.0 | ISC |
-| d3-dispatch | 3.0.1 | ISC |
-| d3-drag | 3.0.0 | ISC |
-| d3-ease | 3.0.1 | BSD-3-Clause |
-| d3-interpolate | 3.0.1 | ISC |
-| d3-selection | 3.0.0 | ISC |
-| d3-timer | 3.0.1 | ISC |
-| d3-transition | 3.0.1 | ISC |
-| d3-zoom | 3.0.0 | ISC |
+| d3-color | 3.1.1 | ISC |
+| d3-dispatch | 3.0.2 | ISC |
+| d3-drag | 3.0.1 | ISC |
+| d3-ease | 3.0.2 | BSD-3-Clause |
+| d3-interpolate | 3.0.2 | ISC |
+| d3-selection | 3.0.1 | ISC |
+| d3-timer | 3.0.2 | ISC |
+| d3-transition | 3.0.2 | ISC |
+| d3-zoom | 3.0.1 | ISC |
 | earcut | 3.2.4 | ISC |
 | gl-matrix | 3.4.4 | MIT |
-| i18next | 26.4.3 | MIT |
+| i18next | 27.2.10 | MIT |
 | json-stringify-pretty-compact | 4.0.0 | MIT |
 | kdbush | 4.1.0 | ISC |
-| maplibre-gl | 6.13.0 | BSD-3-Clause |
+| maplibre-gl | 6.20.0 | BSD-3-Clause |
 | minimist | 1.2.8 | MIT |
 | murmurhash-js | 1.0.0 | MIT |
-| pbf | 5.1.2 | BSD-3-Clause |
+| pbf | 5.2.1 | BSD-3-Clause |
 | potpack | 2.1.0 | ISC |
 | protocol-buffers-schema | 3.6.1 | MIT |
 | quickselect | 3.0.0 | ISC |
-| react | 19.3.0 | MIT |
-| react-dom | 19.3.0 | MIT |
+| react | 19.3.1 | MIT |
+| react-compiler-runtime | 1.0.0 | MIT |
+| react-dom | 19.3.1 | MIT |
 | require-from-string | 2.0.2 | MIT |
-| resolve-protobuf-schema | 2.1.0 | MIT |
 | scheduler | 0.28.0 | MIT |
 | style-mod | 4.1.4 | MIT |
 | tinyqueue | 3.0.0 | ISC |
-| use-sync-external-store | 1.7.0 | MIT |
 | w3c-keyname | 2.2.8 | MIT |
-| zustand | 5.0.15 | MIT |
+| zustand | 5.1.0 | MIT |
