@@ -18,7 +18,7 @@
     "@lezer/highlight": "^1.2.5",
     "@xyflow/react": "^12.12.0",
     "codemirror": "^6.0.2",
-    "i18next": "^26.5.11",
+    "i18next": "^27.2.10",
     "maplibre-gl": "^6.20.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
